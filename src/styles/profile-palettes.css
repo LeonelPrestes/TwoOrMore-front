@@ -1,0 +1,74 @@
+/* Paletas derivadas das cores de perfil do planejamento. */
+:root {
+  --color-tone-light: #ffffff;
+  --color-tone-dark: #0b0812;
+  --color-media-sunset-start: #ad4e69;
+  --color-media-sunset-end: #653568;
+  --color-media-ocean-start: #246a7c;
+  --color-media-ocean-end: #1b385c;
+  --layout-sidebar: 15rem;
+  --layout-demo: 86rem;
+  --size-avatar-sm: 2.25rem;
+  --size-avatar-lg: 5rem;
+  --size-avatar-xl: 7rem;
+  --profile-couple-50: color-mix(in srgb, var(--color-profile-couple) 5%, var(--color-tone-light));
+  --profile-couple-100: color-mix(in srgb, var(--color-profile-couple) 10%, var(--color-tone-light));
+  --profile-couple-200: color-mix(in srgb, var(--color-profile-couple) 25%, var(--color-tone-light));
+  --profile-couple-300: color-mix(in srgb, var(--color-profile-couple) 45%, var(--color-tone-light));
+  --profile-couple-400: color-mix(in srgb, var(--color-profile-couple) 75%, var(--color-tone-light));
+  --profile-couple-500: var(--color-profile-couple);
+  --profile-couple-600: color-mix(in srgb, var(--color-profile-couple) 80%, var(--color-tone-dark));
+  --profile-couple-700: color-mix(in srgb, var(--color-profile-couple) 60%, var(--color-tone-dark));
+  --profile-couple-800: color-mix(in srgb, var(--color-profile-couple) 40%, var(--color-tone-dark));
+  --profile-couple-900: color-mix(in srgb, var(--color-profile-couple) 25%, var(--color-tone-dark));
+  --profile-couple-950: color-mix(in srgb, var(--color-profile-couple) 15%, var(--color-tone-dark));
+  --profile-woman-50: color-mix(in srgb, var(--color-profile-woman) 5%, var(--color-tone-light));
+  --profile-woman-100: color-mix(in srgb, var(--color-profile-woman) 10%, var(--color-tone-light));
+  --profile-woman-200: color-mix(in srgb, var(--color-profile-woman) 25%, var(--color-tone-light));
+  --profile-woman-300: color-mix(in srgb, var(--color-profile-woman) 45%, var(--color-tone-light));
+  --profile-woman-400: color-mix(in srgb, var(--color-profile-woman) 75%, var(--color-tone-light));
+  --profile-woman-500: var(--color-profile-woman);
+  --profile-woman-600: color-mix(in srgb, var(--color-profile-woman) 80%, var(--color-tone-dark));
+  --profile-woman-700: color-mix(in srgb, var(--color-profile-woman) 60%, var(--color-tone-dark));
+  --profile-woman-800: color-mix(in srgb, var(--color-profile-woman) 40%, var(--color-tone-dark));
+  --profile-woman-900: color-mix(in srgb, var(--color-profile-woman) 25%, var(--color-tone-dark));
+  --profile-woman-950: color-mix(in srgb, var(--color-profile-woman) 15%, var(--color-tone-dark));
+  --profile-man-50: color-mix(in srgb, var(--color-profile-man) 5%, var(--color-tone-light));
+  --profile-man-100: color-mix(in srgb, var(--color-profile-man) 10%, var(--color-tone-light));
+  --profile-man-200: color-mix(in srgb, var(--color-profile-man) 25%, var(--color-tone-light));
+  --profile-man-300: color-mix(in srgb, var(--color-profile-man) 45%, var(--color-tone-light));
+  --profile-man-400: color-mix(in srgb, var(--color-profile-man) 75%, var(--color-tone-light));
+  --profile-man-500: var(--color-profile-man);
+  --profile-man-600: color-mix(in srgb, var(--color-profile-man) 80%, var(--color-tone-dark));
+  --profile-man-700: color-mix(in srgb, var(--color-profile-man) 60%, var(--color-tone-dark));
+  --profile-man-800: color-mix(in srgb, var(--color-profile-man) 40%, var(--color-tone-dark));
+  --profile-man-900: color-mix(in srgb, var(--color-profile-man) 25%, var(--color-tone-dark));
+  --profile-man-950: color-mix(in srgb, var(--color-profile-man) 15%, var(--color-tone-dark));
+  --profile-trans-50: color-mix(in srgb, var(--color-profile-trans) 5%, var(--color-tone-light));
+  --profile-trans-100: color-mix(in srgb, var(--color-profile-trans) 10%, var(--color-tone-light));
+  --profile-trans-200: color-mix(in srgb, var(--color-profile-trans) 25%, var(--color-tone-light));
+  --profile-trans-300: color-mix(in srgb, var(--color-profile-trans) 45%, var(--color-tone-light));
+  --profile-trans-400: color-mix(in srgb, var(--color-profile-trans) 75%, var(--color-tone-light));
+  --profile-trans-500: var(--color-profile-trans);
+  --profile-trans-600: color-mix(in srgb, var(--color-profile-trans) 80%, var(--color-tone-dark));
+  --profile-trans-700: color-mix(in srgb, var(--color-profile-trans) 60%, var(--color-tone-dark));
+  --profile-trans-800: color-mix(in srgb, var(--color-profile-trans) 40%, var(--color-tone-dark));
+  --profile-trans-900: color-mix(in srgb, var(--color-profile-trans) 25%, var(--color-tone-dark));
+  --profile-trans-950: color-mix(in srgb, var(--color-profile-trans) 15%, var(--color-tone-dark));
+  --profile-lgbt-50: color-mix(in srgb, var(--color-profile-lgbt-violet) 5%, var(--color-tone-light));
+  --profile-lgbt-100: color-mix(in srgb, var(--color-profile-lgbt-violet) 10%, var(--color-tone-light));
+  --profile-lgbt-200: color-mix(in srgb, var(--color-profile-lgbt-violet) 25%, var(--color-tone-light));
+  --profile-lgbt-300: color-mix(in srgb, var(--color-profile-lgbt-violet) 45%, var(--color-tone-light));
+  --profile-lgbt-400: color-mix(in srgb, var(--color-profile-lgbt-violet) 75%, var(--color-tone-light));
+  --profile-lgbt-500: var(--color-profile-lgbt-violet);
+  --profile-lgbt-600: color-mix(in srgb, var(--color-profile-lgbt-violet) 80%, var(--color-tone-dark));
+  --profile-lgbt-700: color-mix(in srgb, var(--color-profile-lgbt-violet) 60%, var(--color-tone-dark));
+  --profile-lgbt-800: color-mix(in srgb, var(--color-profile-lgbt-violet) 40%, var(--color-tone-dark));
+  --profile-lgbt-900: color-mix(in srgb, var(--color-profile-lgbt-violet) 25%, var(--color-tone-dark));
+  --profile-lgbt-950: color-mix(in srgb, var(--color-profile-lgbt-violet) 15%, var(--color-tone-dark));
+}
+[data-profile="couple"] { --profile-accent: var(--profile-couple-500); --profile-soft: var(--profile-couple-900); --profile-bright: var(--profile-couple-300); }
+[data-profile="woman"] { --profile-accent: var(--profile-woman-500); --profile-soft: var(--profile-woman-900); --profile-bright: var(--profile-woman-300); }
+[data-profile="man"] { --profile-accent: var(--profile-man-500); --profile-soft: var(--profile-man-900); --profile-bright: var(--profile-man-300); }
+[data-profile="trans"] { --profile-accent: var(--profile-trans-500); --profile-soft: var(--profile-trans-900); --profile-bright: var(--profile-trans-300); }
+[data-profile="lgbt"] { --profile-accent: var(--profile-lgbt-500); --profile-soft: var(--profile-lgbt-900); --profile-bright: var(--profile-lgbt-300); }

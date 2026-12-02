@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+
+  /* Superfícies e texto: as bases reproduzem as telas ilustrativas do PDF. */
+  --color-background: #14101f;
+  --color-surface: #1a1426;
+  --color-surface-raised: #1f1930;
+  --color-surface-hover: #272038;
+  --color-border: #2b2540;
+  --color-border-strong: #2f2846;
+  --color-control-border: #74618e;
+  --color-text-primary: #ece8ff;
+  --color-text-secondary: #bdb5dd;
+  --color-text-muted: #a89fc8;
+
+  /* Marca e cores de apoio. */
+  --color-brand-violet: #7c4dff;
+  --color-brand-pink: #e0559a;
+  --color-brand-soft: #b78cff;
+  --color-on-brand: #ffffff;
+  --color-action-shade: rgb(0 0 0 / 14%);
+  --color-success: #77d7b2;
+  --color-error: #ff9bad;
+  --color-warning: #ffd68b;
+
+  /* Identidade dos perfis: página 6, confirmada nas telas da página 10. */
+  --color-profile-couple: #9b5cff;
+  --color-profile-woman: #ff4f9a;
+  --color-profile-man: #3d8bff;
+  --color-profile-trans: #19c3b1;
+  --color-profile-lgbt-red: #ff4d4d;
+  --color-profile-lgbt-orange: #ffa84d;
+  --color-profile-lgbt-yellow: #fde14e;
+  --color-profile-lgbt-green: #4dd97b;
+  --color-profile-lgbt-blue: #4ea5ff;
+  --color-profile-lgbt-violet: #a54eff;
+
+  --gradient-brand: linear-gradient(
+    110deg,
+    var(--color-brand-violet),
+    var(--color-brand-pink)
+  );
+  --gradient-brand-soft: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--color-brand-violet) 14%, transparent),
+    color-mix(in srgb, var(--color-brand-pink) 8%, transparent)
+  );
+  /* A sobreposição mantém texto branco legível em toda a extensão do CTA. */
+  --gradient-action: linear-gradient(var(--color-action-shade), var(--color-action-shade)), var(--gradient-brand);
+  --gradient-profile-lgbt: linear-gradient(
+    90deg,
+    var(--color-profile-lgbt-red) 0%,
+    var(--color-profile-lgbt-orange) 20.714%,
+    var(--color-profile-lgbt-yellow) 40.238%,
+    var(--color-profile-lgbt-green) 60.119%,
+    var(--color-profile-lgbt-blue) 80.238%,
+    var(--color-profile-lgbt-violet) 100%
+  );
+
+  /* Cores derivadas para estados, transparência e elementos decorativos. */
+  --color-brand-tint: color-mix(in srgb, var(--color-brand-soft) 10%, transparent);
+  --color-brand-border: color-mix(in srgb, var(--color-brand-soft) 26%, transparent);
+  --color-focus-glow: color-mix(in srgb, var(--color-brand-soft) 25%, transparent);
+  --color-success-tint: color-mix(in srgb, var(--color-success) 10%, transparent);
+  --color-error-tint: color-mix(in srgb, var(--color-error) 10%, transparent);
+  --color-warning-tint: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  --color-overlay: rgb(9 6 16 / 72%);
+  --color-surface-glass: rgb(31 25 48 / 76%);
+  --color-shadow: rgb(6 3 13 / 42%);
+  --color-decoration-violet: color-mix(in srgb, var(--color-brand-violet) 18%, transparent);
+  --color-decoration-pink: color-mix(in srgb, var(--color-brand-pink) 12%, transparent);
+
+  /* Inter é carregada localmente; o sistema mantém alternativas disponíveis. */
+  --font-family-body: 'Inter', system-ui, sans-serif;
+  --font-family-display: var(--font-family-body);
+  --font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-hero: clamp(2.75rem, 5.8vw, 5rem);
+  --font-size-page: clamp(2rem, 4vw, 3rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.12;
+  --line-height-normal: 1.6;
+  --letter-spacing-tight: -0.045em;
+  --letter-spacing-label: 0.12em;
+
+  /* Escala de espaçamento baseada em 4px, expressa em rem. */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-pill: 999px;
+  --size-control: 3.25rem;
+  --size-control-sm: 2.75rem;
+  --size-icon: 1.25rem;
+  --size-avatar: 2.75rem;
+  --size-swatch: 5.5rem;
+  --layout-max: 76rem;
+  --layout-form: 26rem;
+  --layout-swatch-min: 10rem;
+  --layout-preview-min: 18rem;
+  --border-width: 1px;
+
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --opacity-disabled: 0.5;
+  --shadow-card: 0 1.5rem 4rem var(--color-shadow);
+  --focus-ring: 0 0 0 0.1875rem var(--color-focus-glow);
+  --shadow-focus: var(--focus-ring);
+  --z-navigation: 10;
+  --z-dialog: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
