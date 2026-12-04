@@ -16,10 +16,14 @@ import { demoCommerceRoutes } from '../src/demo/pages/CommercePages'
 import { demoAdminRoutes } from '../src/demo/pages/AdminPages'
 import { LegalPage, StatePage } from '../src/demo/pages/StatePages'
 import { StyleGuidePage } from '../src/pages/StyleGuidePage'
+import { ProjectMapPage } from '../src/pages/ProjectMapPage'
+import { PrototypeValidationPage } from '../src/pages/PrototypeValidationPage'
 
 const demoRoutes = [...demoAccessRoutes, ...demoSocialRoutes, ...demoCommerceRoutes, ...demoAdminRoutes]
 const standaloneRoutes: { path: string; element: ReactNode }[] = [
   { path: '/telas', element: <DemoCatalogPage /> },
+  { path: '/mapa-do-projeto', element: <ProjectMapPage /> },
+  { path: '/validacao-do-prototipo', element: <PrototypeValidationPage /> },
   { path: '/termos', element: <LegalPage /> },
   { path: '/privacidade', element: <LegalPage privacy /> },
   { path: '/estados/:state', element: <StatePage /> },
@@ -127,13 +131,13 @@ describe('cobertura das jornadas do protótipo', () => {
     expect(forbiddenFetch).not.toHaveBeenCalled()
   })
 
-  for (const path of ['/telas', '/app/feed', '/app/perfis/marina', '/app/mensagens/dani', '/app/eventos/conexoes', '/app/pagamentos/DEMO-1201', '/admin/usuarios/marina', '/admin/verificacoes', '/onboarding/verificacao?estado=falha', '/termos', '/estados/erro']) {
+  for (const path of ['/telas', '/mapa-do-projeto', '/validacao-do-prototipo', '/app/feed', '/app/perfis/marina', '/app/mensagens/dani', '/app/eventos/conexoes', '/app/pagamentos/DEMO-1201', '/admin/usuarios/marina', '/admin/verificacoes', '/onboarding/verificacao?estado=falha', '/termos', '/estados/erro']) {
     it(`o roteador real integra a tela ${path}`, () => {
       const html = renderRealExperience(path)
       const expectedHeading = headingText(renderScreen(path))
       expect(expectedHeading.length).toBeGreaterThan(0)
       expect(headingText(html)).toBe(expectedHeading)
-      expect(htmlText(html)).toContain('Dados fictícios')
+      expect(htmlText(html)).toContain(path === '/validacao-do-prototipo' ? 'Dados fictícios nas tarefas' : 'Dados fictícios')
       expect(forbiddenFetch).not.toHaveBeenCalled()
     })
   }

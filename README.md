@@ -1,6 +1,6 @@
 # TwoOrMore — frontend
 
-Protótipo navegável em React, TypeScript e Vite, com **66 telas e estados** do `Plano_Implementacao_Rede_Social_10_meses.pdf`. A identidade usa superfícies escuras, destaque lavanda, gradiente violeta/rosa e paletas próprias para Casal, Mulher, Homem, Trans e LGBT+.
+Protótipo navegável em React, TypeScript e Vite, com **71 entradas de telas e estados**, incluindo o mapa do projeto e a ferramenta de validação do `Plano_Implementacao_Rede_Social_10_meses.pdf`. A identidade usa superfícies escuras, destaque lavanda, gradiente violeta/rosa e paletas próprias para Casal, Mulher, Homem, Trans e LGBT+.
 
 Esta expansão é somente frontend. As telas de demonstração funcionam sem backend e sem login, com identidades e métricas fictícias, interações em memória e um aviso persistente. Não enviam mensagens, documentos, pagamentos, localização ou decisões administrativas. A autenticação integrada criada anteriormente foi preservada em rotas separadas.
 
@@ -43,6 +43,12 @@ O Vite encaminha `/auth` para `http://127.0.0.1:3333`. Isso mantém a aplicaçã
 | `/admin/*` | Dashboard, usuários, verificações, denúncias, eventos, assinaturas, métricas e regras operacionais |
 | `/estados/*`, `/termos`, `/privacidade` | Vazio, carregamento, erro, 404 e estruturas jurídicas demonstrativas |
 | `/design-system` | Paletas completas, tipografia, controles, estados, ícones e padrões |
+| `/mapa-do-projeto` | Diagrama das áreas, conexões por tela e nove fluxos com condições, alternativas e pendências |
+| `/validacao-do-prototipo` | Sete tarefas e cinco registros anônimos para conduzir o estudo de usabilidade de S3 |
+
+O mapa deriva as telas de `src/demo/catalog.ts` e acrescenta as três rotas reais de autenticação, totalizando 73 telas/estados mapeados (a própria página do mapa fica fora desse total). As conexões e os nove fluxos ficam em `src/navigation/project-map.ts`: ao mudar uma ação de navegação, atualize seus destinos e condições nesse arquivo. `existing` descreve um caminho disponível hoje; `planned` registra uma ligação futura. Os passos pendentes de integração não recebem links para telas inexistentes.
+
+Na página do mapa, a busca ignora acentos e os filtros combinam área e implementação. Selecione uma tela para ver entradas, saídas e condição de acesso; use **Abrir esta tela** para explorar o destino. A aba **Fluxos do usuário** apresenta as etapas e os caminhos alternativos. A seleção fica na URL e pode ser compartilhada, por exemplo `/mapa-do-projeto?visao=fluxos&fluxo=assinatura` ou `/mapa-do-projeto?tela=%2Fconta`.
 
 O catálogo, os módulos e o design system usam português. As telas públicas preexistentes conservam a opção Português/Inglês. O protótipo tem navegação desktop/mobile, controles com foco visível e mensagens associadas aos campos. A preferência de idioma das telas públicas é guardada em `localStorage`; os dados demonstrativos ficam em memória e reiniciam ao recarregar.
 
@@ -73,6 +79,10 @@ Consuma os componentes `Button`, `ButtonLink`, `TextField` e `ProfileChip` em `s
 ## Organização do protótipo
 
 - `src/demo/catalog.ts`: inventário de telas e estados.
+- `src/navigation/project-map.ts`: situação de implementação, acesso, conexões e jornadas do produto.
+- `src/pages/ProjectMapPage.tsx` + `src/styles/project-map.css`: mapa interativo e diagramas dos fluxos.
+- `src/pages/PrototypeValidationPage.tsx` + `src/validation/prototype-validation.ts`: registro local das cinco sessões, validação e exportação/importação JSON.
+- `docs/planejamento/README.md`: auditoria de S1–S4 do mês 1, requisitos v1, decisões, cobertura e protocolo de validação.
 - `src/demo/DemoExperience.tsx`: roteador das jornadas, carregado sob demanda.
 - `src/demo/DemoShell.tsx`: navegação desktop/mobile e catálogo.
 - `src/demo/DemoContext.tsx`: estado demonstrativo compartilhado.
@@ -103,6 +113,6 @@ npm run build
 npm run preview
 ```
 
-Os testes verificam o cliente de autenticação e a renderização de todas as entradas demonstrativas do catálogo, links internos, parâmetros, estados, roteador real e ausência de chamadas de API no protótipo. `dist/` contém a versão compilada. A revisão visual completa requer um navegador conectado; a renderização em testes não substitui essa inspeção.
+Os testes verificam o cliente de autenticação e a renderização de todas as entradas demonstrativas do catálogo, links internos, parâmetros, estados, roteador real e ausência de chamadas de API no protótipo. `tests/project-map.test.tsx` valida cobertura do mapa, conexões, passos alcançáveis, filtros, nove fluxos e preservação das queries de estado. `dist/` contém a versão compilada. A revisão visual completa requer um navegador conectado; a renderização em testes não substitui essa inspeção.
 
 O preview local encaminha `/auth` ao backend apenas para as telas de autenticação real. A hospedagem de produção deve configurar esse encaminhamento e fallback das rotas da SPA para `index.html`. O proxy de desenvolvimento não é incluído nos arquivos estáticos.

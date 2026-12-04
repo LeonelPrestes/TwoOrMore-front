@@ -1,0 +1,57 @@
+name: Deploy frontend
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      image_ref:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.environment }}
+    concurrency:
+      group: web-deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    steps:
+      - name: Atualizar serviço web por digest verificado
+        env:
+          DEPLOY_ENV: ${{ inputs.environment }}
+          IMAGE_REF: ${{ inputs.image_ref }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_ENV" == staging || "$DEPLOY_ENV" == production ]]
+          [[ "$IMAGE_REF" =~ ^ghcr\.io/[a-z0-9_-]+/twoormore-web@sha256:[a-f0-9]{64}$ ]]
+          [[ "$IMAGE_REF" == "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/twoormore-web@sha256:"* ]]
+          if [[ -z "$DEPLOY_HOST" || -z "$DEPLOY_USER" || -z "$DEPLOY_SSH_KEY" || -z "$DEPLOY_KNOWN_HOSTS" ]]; then
+            echo 'Configure DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY e DEPLOY_KNOWN_HOSTS neste GitHub Environment.' >&2
+            exit 1
+          fi
+          [[ "$DEPLOY_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$GITHUB_ACTOR" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*(\[bot\])?$ ]]
+          ssh_dir="$(mktemp -d "$RUNNER_TEMP/twoormore-ssh.XXXXXX")"
+          trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts"; rmdir "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+          printf '%s\n' "$GHCR_TOKEN" | ssh -i "$ssh_dir/key" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o ConnectTimeout=15 \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd /opt/twoormore/$DEPLOY_ENV && GHCR_USER='$GITHUB_ACTOR' bash ./deploy-component.sh web '$IMAGE_REF'"
