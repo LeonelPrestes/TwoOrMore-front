@@ -8,7 +8,7 @@ COPY public ./public
 COPY src ./src
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.28-alpine@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8 AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS runtime
 LABEL org.opencontainers.image.title="TwoOrMore Web" \
       org.opencontainers.image.source="https://github.com/LeonelPrestes/TwoOrMore-front"
 COPY deploy/nginx/nginx.conf /etc/nginx/nginx.conf
