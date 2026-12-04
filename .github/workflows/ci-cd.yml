@@ -41,7 +41,7 @@ jobs:
       - run: npm run build
       - name: Construir e testar container de produção
         run: |
-          docker build --pull --tag twoormore-web:ci .
+          docker build --pull --platform linux/amd64 --provenance=false --sbom=false --tag twoormore-web:ci .
           node scripts/check-deployment.mjs twoormore-web:ci
 
   publish:
@@ -65,9 +65,17 @@ jobs:
         run: |
           set -euo pipefail
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/twoormore-web"
+          source="https://github.com/$GITHUB_REPOSITORY"
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
-          docker build --pull --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "$image:$GITHUB_SHA" .
+          # Publish a single-platform manifest. Automatic OCI attestation indices
+          # are not required by this release contract and can fail GHCR finalization.
+          docker build --pull --platform linux/amd64 --provenance=false --sbom=false \
+            --label "org.opencontainers.image.source=$source" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$image:$GITHUB_SHA" .
+          [[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$image:$GITHUB_SHA")" == "$source" ]]
+          [[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image:$GITHUB_SHA")" == "$GITHUB_SHA" ]]
           docker push "$image:$GITHUB_SHA"
           image_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:$GITHUB_SHA")"
           [[ "$image_ref" =~ ^ghcr\.io/[a-z0-9_-]+/twoormore-web@sha256:[a-f0-9]{64}$ ]]

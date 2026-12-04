@@ -34,3 +34,11 @@ A chamada remota entra em `/opt/twoormore/<environment>` e executa `GHCR_USER='<
 O teste local cria containers/rede com nomes aleatórios exclusivos e remove esses recursos ao terminar; não altera os serviços de desenvolvimento. Ele confere filesystem read-only, usuário não-root, SPA/cache/headers, POST de autenticação, cookies, Origin e recuperação após substituição da API.
 
 Referências primárias: [NGINX não-root](https://github.com/nginx/docker-nginx-unprivileged), [proxy NGINX](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), [publicação no GitHub Container Registry](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images).
+
+## Publicação e diagnóstico do GHCR
+
+O workflow publica uma imagem `linux/amd64` com as labels OCI `source` e `revision` verificadas antes do push. As attestations automáticas de provenance/SBOM são desativadas explicitamente para publicar um único manifesto compatível com o registro. O contrato de implantação continua fixado pelo digest e pela revisão; este workflow não publica uma atestação SLSA ou SBOM separada. A configuração foi ajustada após o primeiro push aceitar os blobs e recusar a finalização do índice de attestations.
+
+Se um pacote já existente continuar recusando o push, confira seu vínculo com este repositório e o acesso de escrita de GitHub Actions nas configurações do pacote. `packages: write` no job não substitui a autorização de um pacote associado a outro repositório ou sem acesso concedido. Mantenha `GITHUB_TOKEN` e corrija esse vínculo; não é necessário ampliar as permissões globais do workflow.
+
+Referências: [formatos e desativação de attestations no Docker](https://docs.docker.com/build/metadata/attestations/), [autenticação e vínculo do pacote no GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#pushing-container-images).
