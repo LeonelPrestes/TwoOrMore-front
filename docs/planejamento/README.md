@@ -1,6 +1,6 @@
 # Mês 1 — auditoria e entregas
 
-Conferência em **2026-12-03** do mês 1, página 8 do `Plano_Implementacao_Rede_Social_10_meses.pdf`. S1, S2, S3 e S4 são as quatro semanas desse mês. O usuário autorizou concluir o trabalho de S1–S3 e confirmou o uso de **React como artefato de design e prototipação**.
+Conferência iniciada em **2026-12-03**, atualizada para S4 em **2026-12-04**, do mês 1, página 8 do `Plano_Implementacao_Rede_Social_10_meses.pdf`. S1, S2, S3 e S4 são as quatro semanas desse mês. O usuário autorizou S1–S3 e, depois, a execução autônoma de S4. **React é o artefato de design e prototipação.**
 
 ## Resultado por semana
 
@@ -9,7 +9,7 @@ Conferência em **2026-12-03** do mês 1, página 8 do `Plano_Implementacao_Rede
 | **S1** | Kickoff, requisitos v1, regras do gratuito e aprovação/assinatura | Código e decisões na conversa; faltavam requisitos consolidados e registro das definições/aceite | [Requisitos v1](requisitos-v1.md) com 30 requisitos e sete regras; [decisões e aceite](decisoes.md) com roteiro de kickoff, perguntas abertas e campos de registro. **Documentação preparada; definições, reunião/ata formal e aceite humano pendentes.** |
 | **S2** | Mapa de telas, wireframes das sete áreas e nome/marca | Telas React, catálogo, mapa, nove fluxos e identidade TwoOrMore já implementados | [Cobertura rastreável](cobertura-de-telas.md) das sete áreas e das 15 ilustrações do PDF. **Estrutura de telas e jornadas atendida no React.** Revisões decorrentes dos testes continuam possíveis. |
 | **S3** | Paletas, tipografia, componentes, protótipo e validação com cinco pessoas | Design system e protótipo já implementados; faltavam protocolo, registros de pesquisa e aceite | [Roteiro e registro](validacao-com-usuarios.md), ferramenta `/validacao-do-prototipo` com P01–P05 e T01–T07, salvamento local e importação/exportação JSON. **Preparação concluída; cinco sessões reais, análise dos achados e aprovação ainda pendentes.** |
-| **S4** | Modelagem, nuvem, três ambientes, repositórios, CI/CD, monitoramento e fornecedores | Repositórios separados, autenticação, migrations e infraestrutura local Docker existentes | **Fora da implementação solicitada agora.** Não foram encontradas configurações versionadas de CI/CD, infraestrutura de nuvem ou monitoramento no checkout. Contas, ambientes hospedados e contratos de fornecedores precisam ser confirmados quando S4 começar. |
+| **S4** | Modelagem, nuvem, três ambientes, repositórios, CI/CD, monitoramento e fornecedores | Repositórios e infraestrutura local eram parciais | Modelagem, containers, duas instalações isoladas, HTTPS, monitoramento, backup/restauração, CI/CD e imagens GHCR implementados e verificados. [Operação e evidências](https://github.com/LeonelPrestes/TwoOrMore/blob/main/deploy/OPERATIONS.md). Servidor externo, DNS, credenciais e contratação comercial permanecem condicionados a acesso/identidade do responsável. |
 
 Os critérios do mês incluem escopo assinado, protótipo aprovado e deploy automático em homologação. A existência das telas e testes automatizados atende parte do trabalho técnico; os critérios que dependem de pessoas e ambiente hospedado continuam abertos.
 

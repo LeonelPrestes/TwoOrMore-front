@@ -2,6 +2,8 @@
 
 Protótipo navegável em React, TypeScript e Vite, com **71 entradas de telas e estados**, incluindo o mapa do projeto e a ferramenta de validação do `Plano_Implementacao_Rede_Social_10_meses.pdf`. A identidade usa superfícies escuras, destaque lavanda, gradiente violeta/rosa e paletas próprias para Casal, Mulher, Homem, Trans e LGBT+.
 
+S4: [container, proxy e CI/CD do frontend](deploy/README.md); [instalação completa, monitoramento e backup](https://github.com/LeonelPrestes/TwoOrMore/blob/main/deploy/OPERATIONS.md). A publicação do frontend e da API em GHCR é verificada pelos workflows; o deploy SSH depende das credenciais do ambiente.
+
 Esta expansão é somente frontend. As telas de demonstração funcionam sem backend e sem login, com identidades e métricas fictícias, interações em memória e um aviso persistente. Não enviam mensagens, documentos, pagamentos, localização ou decisões administrativas. A autenticação integrada criada anteriormente foi preservada em rotas separadas.
 
 ## Executar
