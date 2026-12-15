@@ -1,6 +1,6 @@
 # Requisitos do produto — v1
 
-Versão **1.0 — rascunho para aprovação** · elaborado em 2026-12-03. Responsável pelo aceite: cliente, a identificar em [Decisões e aceite](decisoes.md).
+Versão **1.1 — rascunho para aceite geral** · elaborado em 2026-12-03, atualizado em **2026-12-05** com as decisões D01–D03 do proprietário comunicadas pelo usuário. Responsável pelo aceite geral: cliente, a identificar em [Decisões e aceite](decisoes.md).
 
 ## Referência e limite desta entrega
 
@@ -8,7 +8,7 @@ Fonte de escopo: `Plano_Implementacao_Rede_Social_10_meses.pdf`, especialmente p
 
 S1 do mês 1 pede requisitos e regras escritos e aprovados; S2 pede jornadas e telas; S3 pede design system, protótipo e validação com cinco pessoas. Por decisão do usuário, as telas React, o catálogo e o mapa substituem os wireframes e o protótipo em Figma. A implementação de funcionalidades reais dos meses seguintes permanece no cronograma correspondente.
 
-**Estado em 2026-12-03:** cadastro com e-mail, login com senha/JWT, consulta da conta e sessão/logout estão integrados à API. As telas `/demo/*`, `/onboarding/*`, `/app/*` e `/admin/*` são demonstrações públicas com dados fictícios; suas ações não comprovam os critérios de produção abaixo. A aprovação deste documento e o congelamento do escopo estão pendentes.
+**Estado em 2026-12-05:** cadastro com e-mail, login com senha/JWT, consulta da conta e sessão/logout estão integrados à API. As telas `/demo/*`, `/onboarding/*`, `/app/*` e `/admin/*` são demonstrações com dados fictícios; suas ações não comprovam os critérios de produção abaixo. As regras D01–D03 estão definidas nos pontos documentados, com esclarecimentos P01–P07 destacados. O aceite geral deste documento e o congelamento do escopo estão **PENDENTES**.
 
 Os links abrem o frontend local com `npm run dev` executado em `front`. O [catálogo](http://127.0.0.1:5173/telas), o [mapa e os nove fluxos](http://127.0.0.1:5173/mapa-do-projeto) e o [design system](http://127.0.0.1:5173/design-system) são as entradas de revisão. O catálogo em `src/demo/catalog.ts` é a fonte completa das telas; a tabela abaixo agrupa requisitos para evitar duplicar esse inventário.
 
@@ -41,7 +41,7 @@ Os critérios indicam como aceitar a **funcionalidade real quando implementada**
 | RF21 · M6 | Chat em tempo real | Persistir/entregar texto e foto a participantes autorizados; exibir leitura, digitação e presença online; respeitar bloqueios e ciclo do plano. | [Conversas](http://127.0.0.1:5173/app/mensagens), [chat](http://127.0.0.1:5173/app/mensagens/marina): mensagens locais. |
 | RF22 · M6 | Notificações e preferências | Central, push e e-mail refletem eventos reais, respeitam preferências e permitem marcar itens lidos. | [Notificações](http://127.0.0.1:5173/app/notificacoes), [preferências](http://127.0.0.1:5173/app/configuracoes/notificacoes): prévias. |
 | RF23 · M7 | Assinatura, Pix e cartão | Planos/preços configuráveis, gateway aprovado para o segmento, confirmação confiável e tratamento de falha/renovação; aceitar testes em homologação antes de produção. | [Planos](http://127.0.0.1:5173/app/planos), [checkout](http://127.0.0.1:5173/app/checkout): cobrança simulada. |
-| RF24 · M7 | Limite e ciclo do gratuito | Aplicar no servidor as regras RN01–RN03 após resolver as definições pendentes; trocar de dispositivo ou recarregar não reinicia indevidamente a franquia. | [Limite diário](http://127.0.0.1:5173/app/acesso-limitado), [conta expirada](http://127.0.0.1:5173/app/conta-expirada): prévias. |
+| RF24 · M7 | Limite e ciclo do gratuito | Aplicar no servidor RN01–RN03 conforme decisões de 2026-12-05 e esclarecer P01–P07 antes de ativar os comportamentos afetados; a franquia diária é por conta, sem multiplicar o tempo simultâneo nem reiniciar por recarga/troca de dispositivo. | [Limite diário](http://127.0.0.1:5173/app/acesso-limitado), [conta expirada](http://127.0.0.1:5173/app/conta-expirada): prévias; contador/ciclo reais não implementados por esta atualização. |
 | RF25 · M7 | Gestão financeira | Histórico, recibos, cancelamento, reembolso, cupons e relatórios refletem transações reais, com condições aprovadas e trilha de eventos. | [Assinatura](http://127.0.0.1:5173/app/assinatura), [pagamentos](http://127.0.0.1:5173/app/pagamentos), [recibo](http://127.0.0.1:5173/app/pagamentos/DEMO-1201): prévias. |
 | RF26 · M8 | Perfil profissional e eventos | Aprovar organizador profissional; criar/editar/divulgar eventos, confirmar presença e mostrar seguidos que irão, com regras de visibilidade. | [Profissional](http://127.0.0.1:5173/app/profissional), [eventos](http://127.0.0.1:5173/app/eventos), [criar evento](http://127.0.0.1:5173/app/eventos/novo): prévias. |
 | RF27 · M8 | Top usuários | Atualizar ranking de curtidas em fotos nas últimas 24 horas, por tipo/cidade, com proteção contra manipulação definida e testada. | [Ranking](http://127.0.0.1:5173/app/ranking): prévia. |
@@ -49,19 +49,21 @@ Os critérios indicam como aceitar a **funcionalidade real quando implementada**
 | RF29 · M9 | Dados e segurança da conta | Exportar e solicitar exclusão dos dados, gerenciar segurança/dispositivos e aplicar a política aprovada; erros e indisponibilidade permitem recuperação. | [Meus dados](http://127.0.0.1:5173/app/configuracoes/dados), [segurança](http://127.0.0.1:5173/app/configuracoes/seguranca): prévias. |
 | RF30 · M10 | PWA, suporte e operação | Confirmar instalação nos navegadores-alvo, fornecer ajuda, documentação e treinamento; acompanhar lançamento controlado e operação assistida. | [Instalação](http://127.0.0.1:5173/app/instalar), [ajuda](http://127.0.0.1:5173/app/ajuda): instruções/prévias; instalação e operação reais a validar. |
 
-## Regras de negócio a aprovar
+## Regras de negócio e decisões registradas
 
-| ID | Base escrita no plano | Definição necessária / critério de aceite |
+As decisões do proprietário comunicadas pelo usuário em **2026-12-05** atualizam a referência original do PDF em RN01–RN03. O registro completo e os **esclarecimentos PENDENTES P01–P07** estão em [Decisões e aceite](decisoes.md).
+
+| ID | Referência / decisão vigente | Regra e critério para implementação futura |
 | --- | --- | --- |
-| RN01 · 5 min/24 h | O plano gratuito oferece cinco minutos de acesso a cada 24 horas; o contador deve ser controlado no servidor (pp. 2 e 19). | **Pendente D01:** contar somente uso em primeiro plano? Janela móvel ou renovação em horário fixo? Relógio, início da janela, aba/dispositivo simultâneo e arredondamento precisam de exemplos aprovados antes da implementação. Testar 300 segundos, esgotamento e renovação sem possibilidade de reset por recarga. |
-| RN02 · 30 dias | Sem renovação após 30 dias, volta ao gratuito com mensagens anteriores bloqueadas (pp. 2 e 19). | **Pendente D02:** confirmar se são os 30 dias de vigência da assinatura ou outro prazo; definir comportamento para planos de outra duração, falha de cobrança e renovação posterior. Testar vencimento, mudança de plano e acesso ao histórico com datas aprovadas. |
-| RN03 · 3 meses | O plano prevê aviso e exclusão após três meses sem assinar (pp. 2 e 19). | **Pendente D03:** marco inicial, meses de calendário ou dias equivalentes, antecedência dos avisos, cancelamento da exclusão e tratamento dos dados. O próprio PDF pergunta se conta do fim da assinatura ou do último acesso. O job de exclusão só pode ser especificado e validado após essas respostas. |
+| RN01 · 5 min por dia | **DEFINIDO — D01.** Cinco minutos por conta enquanto o aplicativo estiver aberto; renovação diária à meia-noite. | Controlar 300 segundos no servidor pela união dos intervalos de dispositivos simultâneos, somando períodos distintos. Exemplo: 10:00–10:02 e 10:01–10:03 consomem três minutos; mais dois em outro horário esgotam a franquia. Verificar esgotamento e reset diário, sem reset por recarga. **PENDENTE:** fuso e app em segundo plano (P01–P02). |
+| RN02 · Premium de 30 dias | **DEFINIDO — D02.** O pagamento concede 30 dias. Avisos um dia e uma hora antes do vencimento. | Ao terminar o último dia da assinatura, retornar ao gratuito e bloquear o histórico juntos. Validar os dois avisos e a mudança simultânea. **PENDENTE:** evento inicial/instante final exato e recuperação do histórico (P03/P05); condições comerciais em D05. |
+| RN03 · bloqueio após 90 dias e exclusão posterior | **DEFINIDO — D03.** Ex-Premium: 90 dias desde o primeiro dia gratuito após terminar o Premium, com pagamento Premium como regularização indicada. Nunca-Premium: sem bloqueio/exclusão por falta de pagamento; bloqueio por 90 dias de inatividade, com acesso como regularização indicada. | Bloquear ao completar o prazo aplicável; excluir totalmente depois, se não houver regularização. Avisar um mês, uma semana, um dia e uma hora antes **do bloqueio e da exclusão, separadamente**. **PENDENTE:** intervalo entre bloqueio e exclusão (P04), recuperação/atividade (P05–P06), fuso, cálculo do aviso de um mês e canais (P01/P07). Não especificar data de exclusão antes de P04. |
 | RN04 · entrada adulta | Verificação facial/idade é obrigatória no produto real; casal tem duas verificações, com alternativa e análise manual (p. 9). | Aprovação das duas pessoas exigida antes de liberar o casal; falha e pendência mantêm acesso restrito no produto real. A prévia pública não implementa esse controle. |
 | RN05 · tipos e identidade | Casal, Mulher, Homem, Trans e LGBT+ têm identidade própria (pp. 2, 6 e 9). | “Mulher” permanece separado, conforme a escolha do usuário e os tipos existentes. Usar os nomes junto às cores; atributos do casal são editados por pessoa. |
 | RN06 · privacidade e mídia | Localização aproximada, marca da plataforma, selo do visualizador e álbum com autorização fazem parte do escopo (pp. 2, 11 e 15). | Verificar permissões no servidor; identidade e data/hora do selo correspondem ao visualizador; visibilidade e nível de aproximação precisam de regra operacional documentada. |
 | RN07 · relações e comunidade | Amizade real exige confirmação dos dois lados; cutucada mútua gera match; eventos mostram seguidos que confirmaram; ranking usa últimas 24 h (pp. 17 e 21). | Testar confirmação/recusa, reciprocidade, visibilidade e janela temporal com dados persistidos. |
 
-Preços, cupons, métricas, recibos, documentos, perfis e avisos exibidos na demonstração são exemplos. Valores de teste e mensagens da interface não encerram as definições D01–D03 nem representam aceite comercial.
+Preços, cupons, métricas, recibos, documentos, perfis e avisos exibidos na demonstração são exemplos. A definição de D01–D03 vem da comunicação do proprietário registrada em `decisoes.md`, não dos exemplos da interface. **PENDENTES:** esclarecimentos P01–P07, D04–D06, aceite geral e validação com cinco pessoas. Nenhum bloqueio/exclusão ou cobrança real foi ativado por esta revisão.
 
 ## Qualidade e marcos previstos
 
@@ -69,7 +71,7 @@ Preços, cupons, métricas, recibos, documentos, perfis e avisos exibidos na dem
 - **Validação de S3:** cinco pessoas reais do público-alvo tentam as sete tarefas; registrar resultados, dificuldades, evidências e ajustes. Tentativas sem conclusão também são resultados válidos. Este documento não registra entrevistas realizadas. Aprovação final depende do resultado e do cliente.
 - **Metas dos meses seguintes:** verificação com pelo menos 90% de sucesso; upload de foto em menos de 3 s em 4G; feed em menos de 1,5 s; radar em menos de 2 s; entrega de mensagem em menos de 500 ms; evento criado em menos de 2 min; página em menos de 2 s; disponibilidade de pelo menos 99,5% e taxa de erro menor que 1%. Ambiente, amostra e método de medição precisam acompanhar cada resultado.
 - **Segurança e operação:** revisão das permissões, moderação, proteção dos dados, testes de carga/regressão e documentação fazem parte dos meses de qualidade e lançamento; textos jurídicos finais, fornecedores e políticas operacionais exigem revisão própria.
-- **S4:** arquitetura, nuvem, ambientes, CI/CD, monitoramento e contratação dos fornecedores são auditados separadamente; esta entrega S1–S3 não declara esses itens concluídos.
+- **S4:** arquitetura, ambientes locais, CI/CD e monitoramento foram entregues; publicação dos ambientes completos na nuvem e contratação dependem dos acessos/aceites externos documentados em [Operação S4](https://github.com/LeonelPrestes/TwoOrMore/blob/main/deploy/OPERATIONS.md).
 
 ## Fora da v1 e controle de mudanças
 
