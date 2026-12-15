@@ -32,7 +32,7 @@ export const profiles: DemoProfile[] = [
   { id: 'nina', name: 'Nina', username: 'nina_livre', type: 'trans', city: 'Belo Horizonte, MG', ages: '27 anos', online: false, verified: true, bio: 'Dança, fotografia e o prazer de descobrir novas afinidades.', distance: 'a 22 km' },
   { id: 'jo', name: 'Jô', username: 'jo_conecta', type: 'lgbt', city: 'Juiz de Fora, MG', ages: '35 anos', online: true, verified: true, bio: 'Uma conversa honesta vale o primeiro encontro.', distance: 'a 7 km' },
 ]
-export const currentProfile = profiles[0]!
+export const currentProfile = { ...profiles[0]!, viewerCode: 'K8P21' }
 export const posts: DemoPost[] = [
   { id: 'post-1', authorId: 'marina', text: 'Um fim de tarde bonito e uma boa conversa. Às vezes, o melhor plano é deixar espaço para o inesperado. Qual é o seu programa favorito por aqui?', likes: 86, comments: 9, time: 'há 12 min', art: 'sunset' },
   { id: 'post-2', authorId: 'lu-caio', text: 'Já estamos combinando o próximo encontro da comunidade. Música boa, respeito e gente interessante: a receita que sempre funciona.', likes: 42, comments: 6, time: 'há 38 min', art: 'violet' },

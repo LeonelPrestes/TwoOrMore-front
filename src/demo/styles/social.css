@@ -48,7 +48,9 @@
 .feed-post-text { padding: var(--space-0) var(--space-6) var(--space-5); white-space: pre-wrap; overflow-wrap: anywhere; }
 .feed-media { position: relative; }
 .feed-media > :first-child { aspect-ratio: 1.5; }
-.feed-watermark { position: absolute; right: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-2); background: var(--color-overlay); border-radius: var(--radius-sm); color: var(--color-on-brand); font-size: var(--font-size-xs); max-width: calc(100% - var(--space-6)); overflow-wrap: anywhere; }
+.feed-watermark .brand-mark { width: 1.3em; height: 1.3em; font-size: inherit; }
+.feed-watermark time { font-variant-numeric: tabular-nums; }
+.feed-watermark { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); pointer-events: none; position: absolute; right: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-2); background: var(--color-overlay); border-radius: var(--radius-sm); color: var(--color-on-brand); font-size: var(--font-size-xs); max-width: calc(100% - var(--space-6)); overflow-wrap: anywhere; }
 .feed-actions { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--space-5); }
 .feed-actions button { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); background: none; border: none; min-height: var(--size-control-sm); padding-inline: var(--space-2); font-size: var(--font-size-sm); border-radius: var(--radius-sm); }
 .feed-actions button:hover { color: var(--color-brand-soft); }
@@ -117,10 +119,7 @@
 .social-visit-card h2 { font-size: var(--font-size-lg); }
 .social-visit-card h2 a { text-decoration: none; }
 .radar-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(calc(var(--space-24) * 2.6), .4fr); gap: var(--space-6); align-items: start; }
-.radar-map { min-height: calc(var(--space-24) * 4.7); background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-xl); position: relative; overflow: hidden; isolation: isolate; background-image: linear-gradient(var(--color-border) var(--border-width), transparent var(--border-width)), linear-gradient(90deg, var(--color-border) var(--border-width), transparent var(--border-width)); background-size: var(--space-12) var(--space-12); }
-.radar-map-road { position: absolute; width: 140%; height: var(--space-6); background: var(--color-surface-hover); transform-origin: center; border-block: var(--border-width) solid var(--color-border-strong); z-index: -1; }
-.radar-map-road-one { top: 38%; left: -20%; transform: rotate(-22deg); }
-.radar-map-road-two { top: 66%; left: -20%; transform: rotate(31deg); }
+.radar-map { min-height: calc(var(--space-24) * 4.7); background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-xl); position: relative; overflow: hidden; isolation: isolate; background-image: radial-gradient(circle, var(--color-brand-tint), transparent 70%); }
 .radar-zone { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: var(--border-width) solid var(--color-brand-border); border-radius: var(--radius-pill); aspect-ratio: 1; background: var(--color-brand-tint); }
 .radar-zone-outer { width: 75%; }
 .radar-zone-inner { width: 40%; }

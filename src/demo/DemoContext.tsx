@@ -4,6 +4,10 @@ import { currentProfile, notifications, posts, type DemoArt, type DemoPost } fro
 
 type ToastTone = 'success' | 'info' | 'error'
 interface DemoState {
+  radius: string; setRadius: (value: string) => void
+  invisible: boolean; setInvisible: (value: boolean) => void
+  checkIn: { id: string; friendsOnly: boolean } | null
+  setCheckIn: (value: DemoState['checkIn']) => void
   demoPosts: DemoPost[]; addPost: (input: { text: string; art: DemoArt }) => void; updatePost: (id: string, text: string) => void; deletePost: (id: string) => void
   likes: Set<string>; bookmarks: Set<string>; following: Set<string>; friends: Set<string>; joinedEvents: Set<string>; readNotifications: Set<string>
   toggleLike: (id: string) => void; toggleBookmark: (id: string) => void; toggleFollow: (id: string) => void; toggleFriend: (id: string) => void; toggleEvent: (id: string) => void
@@ -13,6 +17,9 @@ const DemoContext = createContext<DemoState | null>(null)
 function toggled(values: Set<string>, id: string) { const next = new Set(values); if (next.has(id)) next.delete(id); else next.add(id); return next }
 
 export function DemoProvider({ children }: { children: ReactNode }) {
+  const [radius, setRadius] = useState('50')
+  const [invisible, setInvisible] = useState(false)
+  const [checkIn, setCheckIn] = useState<DemoState['checkIn']>(null)
   const [demoPosts, setDemoPosts] = useState(posts)
   const [likes, setLikes] = useState(new Set<string>())
   const [bookmarks, setBookmarks] = useState(new Set<string>())
@@ -27,7 +34,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (timer.current) clearTimeout(timer.current)
     setNotice({ message, tone }); timer.current = setTimeout(() => setNotice(null), 4500)
   }
-  return <DemoContext value={{ demoPosts, addPost: input => setDemoPosts(current => [{ id: crypto.randomUUID(), authorId: currentProfile.id, text: input.text, art: input.art, likes: 0, comments: 0, time: 'agora' }, ...current]),
+  return <DemoContext value={{ radius, setRadius, invisible, setInvisible, checkIn, setCheckIn, demoPosts, addPost: input => setDemoPosts(current => [{ id: crypto.randomUUID(), authorId: currentProfile.id, text: input.text, art: input.art, likes: 0, comments: 0, time: 'agora' }, ...current]),
     updatePost: (id, text) => setDemoPosts(current => current.map(post => post.id === id ? { ...post, text } : post)), deletePost: id => setDemoPosts(current => current.filter(post => post.id !== id)),
     likes, bookmarks, following, friends, joinedEvents, readNotifications,
     toggleLike: id => setLikes(current => toggled(current, id)), toggleBookmark: id => setBookmarks(current => toggled(current, id)),
@@ -41,4 +48,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     </div>}
   </DemoContext>
 }
+export function RadiusControl() {
+  const { radius, setRadius } = useDemo()
+  return <label className="social-label">Raio do radar
+    <select value={radius} onChange={event => setRadius(event.target.value)}>
+      {[2, 5, 10, 50].map(km => <option key={km} value={km}>Até {km} km</option>)}
+    </select>
+  </label>
+}
+
 export function useDemo() { const value = useContext(DemoContext); if (!value) throw new Error('DemoProvider ausente'); return value }

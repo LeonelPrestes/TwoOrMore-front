@@ -174,6 +174,28 @@ describe('cobertura das jornadas do protótipo', () => {
     expect(forbiddenFetch).not.toHaveBeenCalled()
   })
 
+  it('mostra a primeira página em ordem e identifica o visualizador nas fotos', () => {
+    const feed = renderScreen('/app/feed')
+    const text = htmlText(feed)
+    expect(text).toContain('há 12 min')
+    expect(text.indexOf('há 38 min')).toBeGreaterThan(text.indexOf('há 12 min'))
+    expect(text).not.toContain('há 1 h')
+    expect(text).toContain('Carregar mais antigas')
+    expect(feed.match(/#K8P21/g)).toHaveLength(2)
+    expect(feed.match(/<time dateTime=/gi)).toHaveLength(2)
+  })
+
+  it('oferece o mesmo raio inicial nos dois controles e locais sem mapa', () => {
+    for (const path of ['/app/configuracoes', '/app/radar']) {
+      const html = renderScreen(path)
+      expect(html).toContain('Raio do radar')
+      expect(html).toMatch(/<option value="50" selected/)
+    }
+    expect(renderScreen('/app/radar')).toContain('/app/check-in?local=lounge')
+    expect(htmlText(renderScreen('/app/check-in?local=lounge'))).toContain('Check-in em Lounge 21')
+    expect(htmlText(renderScreen('/app/check-in?local=desconhecido'))).not.toContain('Confirmar check-in')
+  })
+
   it('identifica dados fictícios no aplicativo e representa os cinco tipos de perfil', () => {
     expect(htmlText(renderScreen('/app/feed'))).toContain('Dados fictícios')
     expect(new Set(profiles.map(({ type }) => type))).toEqual(new Set(['couple', 'woman', 'man', 'trans', 'lgbt']))

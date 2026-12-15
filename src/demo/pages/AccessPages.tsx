@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Bell, Check, CheckCheck, CircleCheck, CircleHelp, Download, Eye, EyeOff, FileCheck2, Fingerprint, Globe2, Heart, KeyRound, Laptop, LockKeyhole, Mail, MessageCircle, ScanFace, ShieldCheck, Smartphone, Trash2, UserRound } from 'lucide-react'
 import { Button, ButtonLink, ProfileChip, TextField, type ProfileType } from '../../components/ui'
-import { useDemo } from '../DemoContext'
+import { RadiusControl, useDemo } from '../DemoContext'
 import { Badge, EmptyState, Modal, PageHeading, Panel, Tabs, Toggle } from '../ui'
 import '../styles/access.css'
 
@@ -228,13 +228,17 @@ export function SettingsAccountPage() {
   const [paused, setPaused] = useState(false)
   return <SettingsFrame title="Configurações" description="Ajuste sua conta, sua privacidade e a forma como você se conecta.">
     <Panel><div className="access-settings-heading"><UserRound aria-hidden="true" /><div><h2>Informações da conta</h2><p className="demo-muted">Dados fictícios usados na demonstração.</p></div></div><form className="demo-form" onSubmit={(event) => { event.preventDefault(); toast('Alterações aplicadas somente a esta tela de demonstração.') }}><TextField id="settings-name" label="Nome do perfil" value={name} onChange={(event) => setName(event.target.value)} required maxLength={60} /><TextField id="settings-email" label="E-mail" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="off" /><div className="access-label-control"><label htmlFor="settings-language">Idioma preferido</label><select id="settings-language" value={language} onChange={(event) => setLanguage(event.target.value)}><option value="pt">Português (Brasil)</option><option value="en">English</option></select><p className="demo-muted">Preferência visual do exemplo. Esta área do protótipo está em português.</p></div><Button type="submit">Salvar preferências de exemplo</Button></form></Panel>
+    <Panel><h2>Descoberta</h2>
+      <RadiusControl />
+      <p className="demo-muted">A distância muda na hora e vale até recarregar a prévia.</p>
+      <ButtonLink to="/app/radar" variant="secondary">Abrir radar</ButtonLink>
+    </Panel>
     <Panel><h2>Seu momento, suas escolhas</h2><Toggle label="Pausar meu perfil" description="Exemplo de como ocultar o perfil enquanto você faz uma pausa." checked={paused} onChange={setPaused} /><div className="demo-row"><ButtonLink to="/app/perfil/editar" variant="secondary" size="sm">Editar atributos do perfil</ButtonLink><ButtonLink to="/app/planos" variant="ghost" size="sm">Gerenciar meu plano</ButtonLink></div></Panel><PrototypeNote />
   </SettingsFrame>
 }
 
 export function PrivacySettingsPage() {
-  const { toast } = useDemo()
-  const [invisible, setInvisible] = useState(false)
+  const { toast, invisible, setInvisible } = useDemo()
   const [online, setOnline] = useState(true)
   const [visits, setVisits] = useState(true)
   const [messages, setMessages] = useState('matches')
